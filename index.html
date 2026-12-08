@@ -1,332 +1,370 @@
 <!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Матвей Борозна | Portfolio</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23312e81'/><text x='50%' y='50%' dominant-baseline='central' text-anchor='middle' font-size='45' font-family='sans-serif' font-weight='bold' fill='white'>MB</text></svg>">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Матвей Борозна | Portfolio</title>
+  <meta name="description" content="Матвей Борозна: интернет-маркетинг, лидогенерация, продукт и проекты. Студент БГУИР." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2311111a'/><text x='50%' y='54%' dominant-baseline='central' text-anchor='middle' font-size='44' font-family='sans-serif' font-weight='bold' fill='%23d9f99d'>MB</text></svg>">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'sans-serif'],
-            },
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Unbounded', 'sans-serif'],
+          },
+          colors: {
+            ink: '#11111a',
+            cream: '#f5f3ee',
+            lime: '#d9f99d',
           },
         },
-      };
-    </script>
+      },
+    };
+  </script>
 
-    <!-- Fonts & Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
-    <!-- AOS Animations CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  </head>
+  <style>
+    .marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+    .marquee:hover { animation-play-state: paused; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .grain::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+      background-image: radial-gradient(rgba(17,17,26,.08) 1px, transparent 1px); background-size: 18px 18px;
+    }
+    .step-line { background: linear-gradient(90deg, #11111a 0 50%, transparent 50% 100%); background-size: 10px 2px; }
+    @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+  </style>
+</head>
 
-  <body class="bg-[#f8fafc] font-sans text-slate-800 overflow-x-hidden selection:bg-indigo-500 selection:text-white">
-    <!-- Навигация -->
-    <nav class="fixed top-0 z-50 w-full border-b border-slate-200/50 bg-white/70 backdrop-blur-xl transition-all duration-300">
-      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4" data-aos="fade-down" data-aos-duration="800">
-        <div class="text-2xl font-black tracking-tight text-slate-900 cursor-pointer hover:text-indigo-600 transition-colors">MB.</div>
+<body class="bg-cream font-sans text-ink antialiased overflow-x-hidden selection:bg-lime selection:text-ink">
 
-        <div class="flex items-center gap-6 text-sm font-semibold text-slate-700">
-          <a href="mailto:barazna.matsvei@gmail.com" class="group flex items-center gap-2 transition-all hover:text-indigo-600">
-            <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 transition-colors group-hover:bg-indigo-100">
-              <i class="fa-regular fa-envelope"></i>
-            </div>
-            <span class="hidden md:block">Email</span>
-          </a>
-
-          <a href="https://t.me/borozna1" target="_blank" rel="noreferrer" class="group flex items-center gap-2 transition-all hover:text-indigo-600">
-            <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 transition-colors group-hover:bg-indigo-100">
-              <i class="fa-brands fa-telegram"></i>
-            </div>
-            <span class="hidden md:block">@borozna1</span>
-          </a>
-        </div>
+  <!-- Навигация -->
+  <nav class="fixed top-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-ink/10 bg-white/80 backdrop-blur-xl">
+    <div class="flex items-center justify-between px-5 py-3">
+      <a href="#top" class="font-display text-xl font-extrabold tracking-tight">MB<span class="text-indigo-600">.</span></a>
+      <div class="hidden items-center gap-6 text-sm font-semibold text-ink/70 md:flex">
+        <a href="#experience" class="hover:text-ink">Опыт</a>
+        <a href="#projects" class="hover:text-ink">Проекты</a>
+        <a href="#skills" class="hover:text-ink">Навыки</a>
+        <a href="#about" class="hover:text-ink">Обо мне</a>
       </div>
-    </nav>
+      <div class="flex items-center gap-2">
+        <a href="https://t.me/borozna1" target="_blank" rel="noreferrer" aria-label="Telegram" class="flex h-9 w-9 items-center justify-center rounded-xl bg-ink/5 transition hover:bg-lime"><i class="fa-brands fa-telegram"></i></a>
+        <a href="mailto:barazna.matsvei@gmail.com" aria-label="Email" class="flex h-9 w-9 items-center justify-center rounded-xl bg-ink/5 transition hover:bg-lime"><i class="fa-regular fa-envelope"></i></a>
+      </div>
+    </div>
+  </nav>
 
-    <main class="mx-auto max-w-7xl px-6 pt-24">
-      <!-- Hero Секция -->
-      <section class="grid min-h-[90vh] items-center gap-12 py-12 lg:grid-cols-2">
-        <div class="space-y-8 relative z-10" data-aos="fade-right" data-aos-duration="1000">
-          <span class="inline-flex items-center rounded-full bg-indigo-50 px-4 py-2 text-sm font-bold tracking-wide text-indigo-700 border border-indigo-100 shadow-sm">
-            <span class="relative flex h-2 w-2 mr-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-600"></span>
-            </span>
-            Ищу команду для старта карьеры
+  <main id="top" class="mx-auto max-w-6xl px-5 pt-28">
+
+    <!-- Hero -->
+    <section class="grid items-center gap-10 py-10 lg:grid-cols-12 lg:py-16">
+      <div class="lg:col-span-7" data-aos="fade-up" data-aos-duration="900">
+        <span class="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-semibold">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime-400 opacity-75"></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime-500"></span>
           </span>
+          Открыт к практике и стажировке
+        </span>
 
-          <div class="space-y-4">
-            <h1 class="text-5xl font-extrabold tracking-tight text-slate-900 sm:text-7xl lg:leading-[1.1]">
-              Матвей <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600">Борозна</span>
-            </h1>
-            <p class="text-xl font-bold text-slate-400 uppercase tracking-widest">
-              Junior Маркетолог / Менеджер продукта
-            </p>
-          </div>
+        <h1 class="mt-6 font-display text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-7xl">
+          Матвей<br />
+          <span class="relative inline-block">
+            <span class="relative z-10">Борозна</span>
+            <span class="absolute bottom-1 left-0 -z-0 h-4 w-full -rotate-1 rounded bg-lime sm:h-6"></span>
+          </span>
+        </h1>
 
-          <p class="max-w-xl text-lg leading-relaxed text-slate-600 font-medium">
-            Студент 4 курса БГУИР, увлеченный маркетингом и созданием цифровых продуктов. Адекватно оцениваю свой уровень — я только в начале пути, но у меня есть крутая теоретическая база, базовые навыки работы с процессами и <b>огромное желание вкладываться в работу, быстро учиться и приносить реальную пользу.</b>
-          </p>
+        <p class="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-ink/50">
+          Маркетинг · Лидогенерация · Продукт и проекты
+        </p>
 
-          <div class="flex flex-wrap items-center gap-4 pt-4">
-            <a href="#portfolio" class="group relative inline-flex items-center justify-center overflow-hidden rounded-2xl bg-slate-900 px-8 py-4 text-base font-semibold text-white transition-all hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(15,23,42,0.2)]">
-              <span class="relative z-10 flex items-center gap-2">
-                Учебные & рабочие кейсы <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
-              </span>
-            </a>
-            <a href="Borozna_Matvey_Andreevich.pdf" download class="inline-flex items-center justify-center rounded-2xl border-2 border-slate-200 bg-transparent px-8 py-4 text-base font-bold text-slate-800 transition-all hover:border-slate-900 hover:bg-slate-50 hover:-translate-y-1">
-              Скачать CV
-            </a>
-          </div>
-        </div>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
+          Студент 4 курса БГУИР по цифровому маркетингу. Работаю лидогенератором в PassimPay: веду клиентов
+          от первого сообщения до интеграции продукта. Активно применяю ИИ в работе. Хочу расти в маркетинге
+          и <b class="text-ink">управлении продуктом</b>.
+        </p>
 
-        <div class="relative flex justify-center lg:justify-end" data-aos="fade-left" data-aos-duration="1000">
-          <div class="absolute inset-0 -translate-x-6 translate-y-6 rounded-tl-[4rem] rounded-br-[4rem] rounded-tr-xl rounded-bl-xl bg-gradient-to-br from-indigo-100 to-purple-50 w-full max-w-[420px] h-[520px] -z-10 ml-auto hidden lg:block"></div>
-
-          <img
-            src="photo.jpg"
-            alt="Матвей Борозна"
-            class="h-[520px] w-full max-w-[420px] rounded-tl-[4rem] rounded-br-[4rem] rounded-tr-xl rounded-bl-xl object-cover shadow-2xl transition-transform duration-700 hover:-translate-y-2"
-          />
-        </div>
-      </section>
-
-      <!-- Инфографика / Мой фокус -->
-      <section class="py-12">
-        <div class="grid gap-6 rounded-[2rem] bg-white p-8 shadow-sm border border-slate-200 md:grid-cols-3" data-aos="fade-up">
-          <div class="space-y-3 text-center md:border-r md:border-slate-100 px-4">
-            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 mb-4">
-              <i class="fa-solid fa-bullhorn text-xl"></i>
-            </div>
-            <div class="text-xl font-bold text-slate-800">Digital-маркетинг</div>
-            <p class="text-sm font-medium text-slate-500">SMM, таргет, контекст, конкурентный и PEST-анализ, медиапланирование.</p>
-          </div>
-          <div class="space-y-3 text-center md:border-r md:border-slate-100 px-4">
-            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-purple-50 text-purple-600 mb-4">
-              <i class="fa-solid fa-layer-group text-xl"></i>
-            </div>
-            <div class="text-xl font-bold text-slate-800">Управление & Продукт</div>
-            <p class="text-sm font-medium text-slate-500">Понимание Agile/Scrum, Jira, сборка CJM, формирование Roadmap продукта.</p>
-          </div>
-          <div class="space-y-3 text-center px-4">
-            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-600 mb-4">
-              <i class="fa-solid fa-code text-xl"></i>
-            </div>
-            <div class="text-xl font-bold text-slate-800">Дизайн & Веб</div>
-            <p class="text-sm font-medium text-slate-500">Сборка прототипов в Figma, Adobe Photoshop/Illustrator, базовая работа с React JS.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Опыт работы -->
-      <section class="py-24">
-        <div class="mb-12 text-center" data-aos="fade-up">
-          <h2 class="text-4xl font-extrabold tracking-tight text-slate-900">Мой опыт & Практика</h2>
-          <p class="mt-4 text-lg text-slate-500 font-medium">Теория из университета + первые шаги в реальных проектах</p>
-        </div>
-
-        <div class="space-y-8">
-
-          <!-- Sakura Agency -->
-          <div class="group rounded-[2.5rem] border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-md md:p-12" data-aos="fade-up">
-            <div class="grid gap-10 lg:grid-cols-12">
-              <div class="lg:col-span-4 space-y-4">
-                <div>
-                  <p class="text-sm font-bold uppercase tracking-widest text-slate-400">Июнь 2024 — Январь 2026</p>
-                  <h3 class="mt-2 text-3xl font-extrabold text-slate-900">Sakura Agency</h3>
-                  <p class="mt-1 font-medium text-slate-500">ОАЭ / Digital-агентство</p>
-                </div>
-              </div>
-
-              <div class="lg:col-span-8 border-t border-slate-100 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-                <h4 class="text-2xl font-bold text-slate-900">Junior Маркетолог / Ассистент Project-менеджера</h4>
-                <ul class="mt-6 space-y-4 text-base text-slate-600 font-medium">
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-check mt-1 text-indigo-500"></i>
-                    <span><b>Запуски лендингов:</b> помогал проводить конкурентный анализ, собирал референсы и формировал структуру посадочных страниц (B2B и B2C проекты).</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-check mt-1 text-indigo-500"></i>
-                    <span><b>Дизайн и верстка:</b> собирал простые UI-прототипы в Figma, вносил контентные правки на сайты (базово использовал React JS).</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-check mt-1 text-indigo-500"></i>
-                    <span><b>Маркетинг:</b> ассистировал в подготовке рекламных кампаний, анализировал конкурентов.</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-check mt-1 text-indigo-500"></i>
-                    <span><b>Процессы:</b> вел текущие задачи в таск-трекере Jira, на практике познакомился с принципами работы по Agile.</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Образование и Хакатоны -->
-          <div class="group rounded-[2.5rem] border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:shadow-md md:p-12" data-aos="fade-up" data-aos-delay="100">
-            <div class="grid gap-10 lg:grid-cols-12">
-              <div class="lg:col-span-4 space-y-4">
-                <div>
-                  <p class="text-sm font-bold uppercase tracking-widest text-slate-400">Настоящее время</p>
-                  <h3 class="mt-2 text-3xl font-extrabold text-slate-900">БГУИР / Skillbox</h3>
-                  <p class="mt-1 font-medium text-slate-500">Минск / Онлайн</p>
-                </div>
-              </div>
-
-              <div class="lg:col-span-8 border-t border-slate-100 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-                <h4 class="text-2xl font-bold text-slate-900">Студент 4 курса</h4>
-                <ul class="mt-6 space-y-4 text-base text-slate-600 font-medium">
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-graduation-cap mt-1 text-indigo-500"></i>
-                    <span><b>Высшее образование:</b> 4 курс, специальность «Информационные системы и технологии в цифровом маркетинге». Активно нарабатываю теоретическую базу.</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-book-open mt-1 text-indigo-500"></i>
-                    <span><b>Дополнительные курсы:</b> Прохожу профильный курс от Skillbox «Профессия интернет-маркетолог», чтобы углубить практические знания.</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-users mt-1 text-indigo-500"></i>
-                    <span><b>Командная работа:</b> участвовал в IT-хакатонах, где получил крутой опыт командной работы, распределения ролей и запуска идей в условиях жестких дедлайнов.</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- Портфолио -->
-      <section id="portfolio" class="py-24">
-        <h2 class="mb-16 text-center text-4xl font-extrabold tracking-tight text-slate-900" data-aos="fade-up">
-          Участие в проектах
-        </h2>
-
-        <!-- Изменили на 2 колонки для двух кейсов -->
-        <div class="grid gap-8 md:grid-cols-2 lg:px-24">
-
-          <!-- Карточка 1: AutoIntel -->
-          <a href="https://sakuragency.com/en/portfolio/autointel" target="_blank" rel="noreferrer" class="group relative flex flex-col justify-between rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-md rounded-bl-md border border-slate-200 bg-white p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-indigo-200 hover:shadow-2xl hover:shadow-indigo-900/10" data-aos="fade-up" data-aos-delay="0">
-            <div>
-              <span class="mb-6 inline-flex rounded-xl bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-indigo-600">
-                Landing Page
-              </span>
-              <h3 class="mb-4 text-2xl font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors">AutoIntel</h3>
-              <p class="mb-8 text-base leading-relaxed text-slate-600">
-                Участие в запуске посадочной страницы для проекта в сфере автоуслуг. Помогал с проведением конкурентного анализа, сбором референсов и формированием структуры лендинга.
-              </p>
-            </div>
-            <div>
-              <div class="mb-6 flex flex-wrap gap-2">
-                <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">Анализ конкурентов</span>
-                <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">Структура</span>
-                <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">Figma</span>
-              </div>
-              <div class="flex items-center text-sm font-bold text-slate-900 transition-colors group-hover:text-indigo-600">
-                Смотреть проект <i class="fa-solid fa-arrow-right ml-2 transition-transform duration-300 group-hover:translate-x-2 group-hover:-translate-y-1"></i>
-              </div>
-            </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#experience" class="group inline-flex items-center gap-2 rounded-2xl bg-ink px-7 py-4 font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(17,17,26,.25)]">
+            Смотреть опыт <i class="fa-solid fa-arrow-down transition group-hover:translate-y-0.5"></i>
           </a>
-
-          <!-- Карточка 2: ProAnalizy -->
-          <a href="https://sakuragency.com/en/portfolio/proanalizy" target="_blank" rel="noreferrer" class="group relative flex flex-col justify-between rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-md rounded-bl-md border border-slate-200 bg-white p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-teal-200 hover:shadow-2xl hover:shadow-teal-900/10" data-aos="fade-up" data-aos-delay="100">
-            <div>
-              <span class="mb-6 inline-flex rounded-xl bg-teal-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-teal-600">
-                Client Project
-              </span>
-              <h3 class="mb-4 text-2xl font-extrabold text-slate-900 group-hover:text-teal-600 transition-colors">ProAnalizy</h3>
-              <p class="mb-8 text-base leading-relaxed text-slate-600">
-                Поддержка и развитие клиентского проекта. Вносил контентные изменения, собирал простые прототипы интерфейсов по ТЗ и ассистировал в подготовке к рекламным кампаниям.
-              </p>
-            </div>
-            <div>
-              <div class="mb-6 flex flex-wrap gap-2">
-                <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">Контент-менеджмент</span>
-                <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">Маркетинг</span>
-                <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">UI Support</span>
-              </div>
-              <div class="flex items-center text-sm font-bold text-slate-900 transition-colors group-hover:text-teal-600">
-                Смотреть проект <i class="fa-solid fa-arrow-right ml-2 transition-transform duration-300 group-hover:translate-x-2 group-hover:-translate-y-1"></i>
-              </div>
-            </div>
+          <a href="Borozna_Matvey_Andreevich.pdf" download class="inline-flex items-center gap-2 rounded-2xl border-2 border-ink px-7 py-4 font-semibold transition hover:-translate-y-0.5 hover:bg-lime">
+            <i class="fa-regular fa-file-pdf"></i> Скачать CV
           </a>
-
-        </div>
-      </section>
-    </main>
-
-    <!-- Новый Footer -->
-    <footer class="mt-10 border-t border-slate-200 bg-white py-16">
-      <div class="mx-auto max-w-7xl px-6">
-        <div class="grid gap-12 md:grid-cols-12">
-
-          <!-- Обо мне -->
-          <div class="space-y-6 md:col-span-5">
-            <div class="text-3xl font-black tracking-tight text-slate-900">MB.</div>
-            <p class="text-base leading-relaxed text-slate-600">
-              Я абсолютно адекватно оцениваю свой уровень и понимаю, что пока не являюсь профессиональным экспертом. <b>Но у меня есть главное — огромное желание много работать,</b> повышать свою квалификацию, перенимать опыт у сильных коллег и приносить компании реальную пользу. Открыт к конструктивной критике и легко нахожу общий язык с командой.
-            </p>
-          </div>
-
-          <!-- Навыки / Скиллы -->
-          <div class="space-y-6 md:col-span-4">
-            <h4 class="text-sm font-bold uppercase tracking-widest text-slate-900">Ключевые навыки</h4>
-            <div class="flex flex-wrap gap-2">
-              <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">Agile / Scrum</span>
-              <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">SMM & Таргет</span>
-              <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">CJM / Roadmap</span>
-              <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">PEST-анализ</span>
-              <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">Jira & Trello</span>
-              <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">Figma / Adobe</span>
-              <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">SMART</span>
-            </div>
-          </div>
-
-          <!-- Контакты -->
-          <div class="space-y-6 md:col-span-3">
-            <h4 class="text-sm font-bold uppercase tracking-widest text-slate-900">Связь со мной</h4>
-            <div class="flex flex-col space-y-4">
-              <a href="https://t.me/borozna1" target="_blank" rel="noreferrer" class="group flex items-center gap-3 text-slate-600 transition-colors hover:text-indigo-600">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 transition-transform group-hover:scale-110">
-                  <i class="fa-brands fa-telegram text-lg"></i>
-                </div>
-                <span class="font-semibold">@borozna1</span>
-              </a>
-              <a href="mailto:barazna.matsvei@gmail.com" class="group flex items-center gap-3 text-slate-600 transition-colors hover:text-indigo-600">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 transition-transform group-hover:scale-110">
-                  <i class="fa-regular fa-envelope text-lg"></i>
-                </div>
-                <span class="font-semibold">Написать на Email</span>
-              </a>
-              <div class="flex items-center gap-3 text-slate-600 pt-2">
-                <i class="fa-solid fa-phone text-sm text-slate-400 pl-3"></i>
-                <span class="text-sm">+375 29 279 77 39</span>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
-    </footer>
 
-    <!-- AOS Initialization -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-      AOS.init({
-        once: true,
-        offset: 50,
-      });
-    </script>
-  </body>
+      <div class="relative lg:col-span-5" data-aos="fade-up" data-aos-delay="150" data-aos-duration="900">
+        <div class="absolute -right-3 -top-3 h-full w-full rounded-[2.5rem] bg-lime"></div>
+        <img src="photo.jpg" alt="Матвей Борозна" class="relative h-[460px] w-full rounded-[2.5rem] border-2 border-ink object-cover sm:h-[520px]" />
+        <div class="absolute -bottom-5 -left-3 rounded-2xl border-2 border-ink bg-white px-4 py-3 shadow-[4px_4px_0_#11111a] sm:-left-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-ink/50">Сейчас</p>
+          <p class="font-display text-sm font-bold">Lead Gen @ PassimPay</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Бегущая строка -->
+  <div class="mt-10 overflow-hidden border-y-2 border-ink bg-ink py-4 text-lime" aria-hidden="true">
+    <div class="marquee font-display text-lg font-bold uppercase tracking-wide">
+      <span class="flex shrink-0 gap-10 pr-10">
+        <span>Лидогенерация B2B</span><span>✦</span><span>CJM</span><span>✦</span><span>Roadmap</span><span>✦</span><span>Bitrix24</span><span>✦</span><span>ИИ-автоматизация</span><span>✦</span><span>SEO</span><span>✦</span><span>SMM</span><span>✦</span><span>Медиапланирование</span><span>✦</span><span>Figma</span><span>✦</span>
+      </span>
+      <span class="flex shrink-0 gap-10 pr-10">
+        <span>Лидогенерация B2B</span><span>✦</span><span>CJM</span><span>✦</span><span>Roadmap</span><span>✦</span><span>Bitrix24</span><span>✦</span><span>ИИ-автоматизация</span><span>✦</span><span>SEO</span><span>✦</span><span>SMM</span><span>✦</span><span>Медиапланирование</span><span>✦</span><span>Figma</span><span>✦</span>
+      </span>
+    </div>
+  </div>
+
+  <main class="mx-auto max-w-6xl px-5">
+
+    <!-- Фокус (бенто) -->
+    <section class="py-20">
+      <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl" data-aos="fade-up">Чем занимаюсь</h2>
+      <div class="mt-10 grid gap-4 md:grid-cols-6">
+        <div class="rounded-3xl border border-ink/10 bg-white p-7 md:col-span-3" data-aos="fade-up">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700"><i class="fa-solid fa-bullhorn text-lg"></i></div>
+          <h3 class="mt-5 font-display text-xl font-bold">Интернет-маркетинг</h3>
+          <p class="mt-2 text-ink/65">Медиапланирование, SEO, SMM, запуск рекламы, конкурентный и PEST-анализ. База из университета и курс Skillbox.</p>
+        </div>
+        <div class="rounded-3xl border-2 border-ink bg-lime p-7 md:col-span-3" data-aos="fade-up" data-aos-delay="80">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-lime"><i class="fa-solid fa-layer-group text-lg"></i></div>
+          <h3 class="mt-5 font-display text-xl font-bold">Продукт и проекты</h3>
+          <p class="mt-2 text-ink/75">CJM, Roadmap, постановка задач по SMART, анализ потребностей клиента. Направление, в котором хочу расти.</p>
+        </div>
+        <div class="rounded-3xl border border-ink/10 bg-white p-7 md:col-span-2" data-aos="fade-up">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-100 text-teal-700"><i class="fa-solid fa-handshake text-lg"></i></div>
+          <h3 class="mt-5 font-display text-lg font-bold">Продажи и CRM</h3>
+          <p class="mt-2 text-sm text-ink/65">B2B-лидогенерация, холодные коммуникации, Bitrix24, переписка на английском.</p>
+        </div>
+        <div class="rounded-3xl bg-ink p-7 text-white md:col-span-2" data-aos="fade-up" data-aos-delay="80">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-lime"><i class="fa-solid fa-wand-magic-sparkles text-lg"></i></div>
+          <h3 class="mt-5 font-display text-lg font-bold">ИИ-инструменты</h3>
+          <p class="mt-2 text-sm text-white/70">ChatGPT, Claude, Gemini. Встраиваю ИИ в рабочие процессы и собираю решения, которые снимают рутину.</p>
+        </div>
+        <div class="rounded-3xl border border-ink/10 bg-white p-7 md:col-span-2" data-aos="fade-up" data-aos-delay="160">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-100 text-purple-700"><i class="fa-solid fa-pen-ruler text-lg"></i></div>
+          <h3 class="mt-5 font-display text-lg font-bold">Дизайн и веб</h3>
+          <p class="mt-2 text-sm text-ink/65">Figma, Photoshop, Illustrator. Основы HTML, CSS и React JS. Этот сайт тоже собрал я.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Опыт -->
+    <section id="experience" class="scroll-mt-28 py-16">
+      <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl" data-aos="fade-up">Опыт работы</h2>
+
+      <div class="mt-10 overflow-hidden rounded-[2rem] border-2 border-ink bg-white shadow-[8px_8px_0_#11111a]" data-aos="fade-up">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-ink bg-cream p-7 md:p-10">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-widest text-ink/50">Октябрь 2026 — сейчас</p>
+            <h3 class="mt-2 font-display text-3xl font-extrabold">PassimPay</h3>
+            <p class="mt-1 font-medium text-ink/60">Лидогенератор, отдел продаж</p>
+          </div>
+          <p class="max-w-sm text-sm text-ink/60">Платежный шлюз для приема криптовалютных платежей. Клиенты: онлайн-бизнесы по всему миру (B2B), работа на русском и английском.</p>
+        </div>
+
+        <!-- Путь клиента -->
+        <div class="p-7 md:p-10">
+          <p class="text-sm font-bold uppercase tracking-widest text-ink/50">Путь клиента, который я веду</p>
+          <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <li class="rounded-2xl bg-cream p-5">
+              <span class="font-display text-2xl font-extrabold text-indigo-600">01</span>
+              <p class="mt-2 font-bold">Поиск</p>
+              <p class="mt-1 text-sm text-ink/60">Нахожу компании и лиц, принимающих решения, проверяю по открытым источникам.</p>
+            </li>
+            <li class="rounded-2xl bg-cream p-5">
+              <span class="font-display text-2xl font-extrabold text-indigo-600">02</span>
+              <p class="mt-2 font-bold">Первый контакт</p>
+              <p class="mt-1 text-sm text-ink/60">Холодные сообщения по скриптам, ответы на вопросы и возражения, повторные касания.</p>
+            </li>
+            <li class="rounded-2xl bg-cream p-5">
+              <span class="font-display text-2xl font-extrabold text-indigo-600">03</span>
+              <p class="mt-2 font-bold">Звонок</p>
+              <p class="mt-1 text-sm text-ink/60">Выявляю потребность и провожу звонок вместе со старшим менеджером.</p>
+            </li>
+            <li class="rounded-2xl bg-cream p-5">
+              <span class="font-display text-2xl font-extrabold text-indigo-600">04</span>
+              <p class="mt-2 font-bold">Сопровождение</p>
+              <p class="mt-1 text-sm text-ink/60">Дальше сам веду клиента, отвечаю на вопросы и держу связь.</p>
+            </li>
+            <li class="rounded-2xl border-2 border-ink bg-lime p-5">
+              <span class="font-display text-2xl font-extrabold">05</span>
+              <p class="mt-2 font-bold">Интеграция</p>
+              <p class="mt-1 text-sm text-ink/70">Довожу клиента до подключения продукта.</p>
+            </li>
+          </ol>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="flex gap-3">
+              <i class="fa-solid fa-diagram-project mt-1 text-indigo-600"></i>
+              <p class="text-sm text-ink/70"><b class="text-ink">CRM Bitrix24:</b> завожу лиды и сделки, веду их по стадиям воронки, ставлю задачи, проверяю дубли.</p>
+            </div>
+            <div class="flex gap-3">
+              <i class="fa-solid fa-table mt-1 text-indigo-600"></i>
+              <p class="text-sm text-ink/70"><b class="text-ink">Таблицы и отчеты:</b> конкуренты, контакты с отраслевых выставок, сводки по перепискам, еженедельные отчеты.</p>
+            </div>
+            <div class="flex gap-3">
+              <i class="fa-solid fa-robot mt-1 text-indigo-600"></i>
+              <p class="text-sm text-ink/70"><b class="text-ink">ИИ в работе:</b> настроил ИИ-ассистента под задачи отдела: поиск и проверка лидов, черновики сообщений, сводки по диалогам.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Проекты -->
+    <section id="projects" class="scroll-mt-28 py-16">
+      <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl" data-aos="fade-up">Проекты</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <article class="group rounded-3xl border border-ink/10 bg-white p-7 transition hover:-translate-y-1 hover:border-ink" data-aos="fade-up">
+          <span class="rounded-lg bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-indigo-700">Работа</span>
+          <h3 class="mt-5 font-display text-xl font-bold">ИИ-ассистент для отдела продаж</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink/65">Настроил ИИ под процессы лидогенерации: поиск и проверка лидов, черновики сообщений, сводки по перепискам. Меньше ручной рутины, больше времени на клиентов.</p>
+          <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-ink/60">
+            <span class="rounded-lg bg-cream px-2.5 py-1">Claude</span><span class="rounded-lg bg-cream px-2.5 py-1">Автоматизация</span><span class="rounded-lg bg-cream px-2.5 py-1">B2B</span>
+          </div>
+        </article>
+        <article class="group rounded-3xl border border-ink/10 bg-white p-7 transition hover:-translate-y-1 hover:border-ink" data-aos="fade-up" data-aos-delay="80">
+          <span class="rounded-lg bg-amber-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-700">Хакатон</span>
+          <h3 class="mt-5 font-display text-xl font-bold">Прототип умной лампы</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink/65">Командный проект на хакатоне. Работа в сжатые сроки, распределение ролей и защита идеи перед жюри.</p>
+          <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-ink/60">
+            <span class="rounded-lg bg-cream px-2.5 py-1">Командная работа</span><span class="rounded-lg bg-cream px-2.5 py-1">Питч</span>
+          </div>
+        </article>
+        <article class="group rounded-3xl border border-ink/10 bg-white p-7 transition hover:-translate-y-1 hover:border-ink" data-aos="fade-up" data-aos-delay="160">
+          <span class="rounded-lg bg-teal-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-teal-700">Личный</span>
+          <h3 class="mt-5 font-display text-xl font-bold">Этот сайт</h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink/65">Собрал одностраничное портфолио на HTML и Tailwind CSS с помощью ИИ-инструментов и опубликовал на GitHub Pages.</p>
+          <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-ink/60">
+            <span class="rounded-lg bg-cream px-2.5 py-1">HTML</span><span class="rounded-lg bg-cream px-2.5 py-1">Tailwind</span><span class="rounded-lg bg-cream px-2.5 py-1">GitHub Pages</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Образование + навыки -->
+    <section id="skills" class="scroll-mt-28 grid gap-5 py-16 lg:grid-cols-5">
+      <div class="space-y-5 lg:col-span-2" data-aos="fade-up">
+        <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Учеба</h2>
+        <div class="rounded-3xl border border-ink/10 bg-white p-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-ink/50">БГУИР · выпуск 2027</p>
+          <p class="mt-2 font-bold">Информационные системы и технологии в цифровом маркетинге</p>
+          <p class="mt-1 text-sm text-ink/60">ИЭФ, 4 курс</p>
+        </div>
+        <div class="rounded-3xl border border-ink/10 bg-white p-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-ink/50">Skillbox · сейчас</p>
+          <p class="mt-2 font-bold">«Профессия интернет-маркетолог»</p>
+        </div>
+        <div class="rounded-3xl border border-ink/10 bg-white p-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-ink/50">Языки</p>
+          <ul class="mt-2 space-y-1 text-sm">
+            <li><b>Русский</b> — родной</li>
+            <li><b>Польский</b> — B2 (сертификат Polonez)</li>
+            <li><b>Английский</b> — B1 (сертификат Streamline), учу до B2</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3" data-aos="fade-up" data-aos-delay="100">
+        <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Навыки</h2>
+        <div class="mt-5 space-y-5 rounded-3xl border border-ink/10 bg-white p-6">
+          <div>
+            <p class="text-sm font-bold">Маркетинг и аналитика</p>
+            <div class="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
+              <span class="rounded-lg bg-cream px-3 py-1.5">Медиапланирование</span><span class="rounded-lg bg-cream px-3 py-1.5">SEO-оптимизация</span><span class="rounded-lg bg-cream px-3 py-1.5">Конкурентный анализ</span><span class="rounded-lg bg-cream px-3 py-1.5">PEST-анализ (PESTLE)</span><span class="rounded-lg bg-cream px-3 py-1.5">Запуск рекламных кампаний</span><span class="rounded-lg bg-cream px-3 py-1.5">SMM</span><span class="rounded-lg bg-cream px-3 py-1.5">Корреляционно-регрессионный анализ</span><span class="rounded-lg bg-cream px-3 py-1.5">Анализ сайтов</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-sm font-bold">Продукт и проекты</p>
+            <div class="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
+              <span class="rounded-lg bg-lime px-3 py-1.5">CJM</span><span class="rounded-lg bg-lime px-3 py-1.5">Roadmap</span><span class="rounded-lg bg-lime px-3 py-1.5">Постановка задач по SMART</span><span class="rounded-lg bg-lime px-3 py-1.5">Анализ потребностей клиента</span><span class="rounded-lg bg-lime px-3 py-1.5">Сопровождение клиента до интеграции</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-sm font-bold">Продажи и CRM</p>
+            <div class="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
+              <span class="rounded-lg bg-cream px-3 py-1.5">Лидогенерация (B2B)</span><span class="rounded-lg bg-cream px-3 py-1.5">Холодные коммуникации</span><span class="rounded-lg bg-cream px-3 py-1.5">Bitrix24</span><span class="rounded-lg bg-cream px-3 py-1.5">Google Таблицы</span><span class="rounded-lg bg-cream px-3 py-1.5">Деловая переписка на английском</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-sm font-bold">ИИ-инструменты</p>
+            <div class="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
+              <span class="rounded-lg bg-ink px-3 py-1.5 text-lime">ChatGPT</span><span class="rounded-lg bg-ink px-3 py-1.5 text-lime">Claude</span><span class="rounded-lg bg-ink px-3 py-1.5 text-lime">Gemini</span><span class="rounded-lg bg-ink px-3 py-1.5 text-lime">Автоматизация рутинных задач</span><span class="rounded-lg bg-ink px-3 py-1.5 text-lime">Сборка ИИ-решений под процессы команды</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-sm font-bold">Дизайн и веб</p>
+            <div class="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
+              <span class="rounded-lg bg-cream px-3 py-1.5">Figma</span><span class="rounded-lg bg-cream px-3 py-1.5">Adobe Photoshop</span><span class="rounded-lg bg-cream px-3 py-1.5">Adobe Illustrator</span><span class="rounded-lg bg-cream px-3 py-1.5">Основы HTML, CSS, React JS</span>
+            </div>
+          </div>
+          <div>
+            <p class="text-sm font-bold">Знаком на уровне учебных проектов</p>
+            <div class="mt-2 flex flex-wrap gap-2 text-xs font-semibold text-ink/60">
+              <span class="rounded-lg border border-dashed border-ink/30 px-3 py-1.5">Agile</span><span class="rounded-lg border border-dashed border-ink/30 px-3 py-1.5">Scrum</span><span class="rounded-lg border border-dashed border-ink/30 px-3 py-1.5">Jira</span><span class="rounded-lg border border-dashed border-ink/30 px-3 py-1.5">Trello</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section id="about" class="scroll-mt-28 py-16">
+      <div class="grain relative overflow-hidden rounded-[2rem] border-2 border-ink bg-white p-8 md:p-12" data-aos="fade-up">
+        <h2 class="relative font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Обо мне</h2>
+        <div class="relative mt-6 grid gap-6 text-ink/75 md:grid-cols-2">
+          <p>С октября 2026 года работаю в PassimPay. Это мой первый опыт в коммерческой компании: каждый день общаюсь с клиентами из разных стран, веду воронку в CRM и сопровождаю клиентов до интеграции продукта.</p>
+          <p>Мне интересно развиваться в управлении продуктом и проектами. Я вижу весь путь клиента и хочу научиться влиять на сам продукт и организовывать работу команды над ним.</p>
+          <p>Слежу за новыми ИИ-инструментами и встраиваю их в работу: они берут на себя рутину и помогают быстрее искать информацию, готовить тексты и анализировать данные.</p>
+          <p>Ответственно отношусь к задачам, спокойно воспринимаю критику и быстро вливаюсь в команду. Ищу практику, где смогу применить знания на реальных задачах.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Контакты -->
+  <footer class="mt-10 bg-ink text-white">
+    <div class="mx-auto max-w-6xl px-5 py-16">
+      <h2 class="font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Давайте <span class="text-lime">поговорим</span></h2>
+      <p class="mt-4 max-w-lg text-white/60">Удобнее всего по телефону или в Telegram. Отвечаю быстро.</p>
+      <div class="mt-10 grid gap-4 sm:grid-cols-3">
+        <a href="tel:+375292797739" class="group flex items-center gap-4 rounded-2xl border border-white/15 p-5 transition hover:border-lime hover:bg-white/5">
+          <i class="fa-solid fa-phone text-lime"></i>
+          <span class="font-semibold">+375 29 279 77 39</span>
+        </a>
+        <a href="https://t.me/borozna1" target="_blank" rel="noreferrer" class="group flex items-center gap-4 rounded-2xl border border-white/15 p-5 transition hover:border-lime hover:bg-white/5">
+          <i class="fa-brands fa-telegram text-lime"></i>
+          <span class="font-semibold">@borozna1</span>
+        </a>
+        <a href="mailto:barazna.matsvei@gmail.com" class="group flex items-center gap-4 rounded-2xl border border-white/15 p-5 transition hover:border-lime hover:bg-white/5">
+          <i class="fa-regular fa-envelope text-lime"></i>
+          <span class="truncate font-semibold">barazna.matsvei@gmail.com</span>
+        </a>
+      </div>
+      <div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-white/40">
+        <span class="font-display font-bold text-white">MB<span class="text-lime">.</span></span>
+        <span>Минск, Беларусь · 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, offset: 40, duration: 700 });
+  </script>
+</body>
 </html>
